@@ -1,35 +1,45 @@
+using JetBrains.Annotations;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BirdScript : MonoBehaviour
 {
     public Rigidbody2D myRigidbody;
     public float flapStrength;
-    public CountScore scoreCounter;
+    public LogicScript logic;
+    public bool isBirdAlive = true;
+
+    void Start()
+    {
+        logic = GameObject.FindGameObjectWithTag("logic").GetComponent<LogicScript>(); 
+    }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        bool checkedAlive =  CheckIfBirdAlive();
+        if (Input.GetKeyDown(KeyCode.Space) && checkedAlive)
         {
             myRigidbody.linearVelocity = Vector2.up * flapStrength;
         }
     }
 
-    // Boruların ortasındaki görünmez (Is Trigger işaretli) alandan geçerken çalışır
-    private void OnTriggerEnter2D(Collider2D other)
+    private bool CheckIfBirdAlive()
     {
-        if (!other.gameObject.CompareTag("Pipe"))
+        if (!isBirdAlive)
         {
-            scoreCounter.AddScore();
+            return false;
         }
+        else if (transform.position.y < -17 )
+        {
+            logic.GameOver();
+            return false;
+        }
+        return true;
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        logic.GameOver();
+        isBirdAlive = false;
     }
 
-    // Borunun kendisine (katı yüzeye) fiziksel olarak çarptığında çalışır
-    private void OnCollisionEnter2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("Pipe"))
-        {
-            Debug.Log("Boruya çarptı!");
-            // Buraya oyun bitiş (Game Over) kodunu ekleyebilirsin
-        }
-    }
 }
