@@ -288,7 +288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pipe: {fileID: 7682209467753938451, guid: b762dd1935c69459995f28298f2c0f79, type: 3}
-  spawnRate: 2
+  spawnRate: 3
   heightOffset: 10
 --- !u!4 &267467014
 Transform:
@@ -545,6 +545,8 @@ MonoBehaviour:
   playerScore: 0
   scoreText: {fileID: 2035170695}
   gameOverScreen: {fileID: 764519621}
+  bird: {fileID: 1279401342}
+  spawner: {fileID: 267467013}
 --- !u!4 &896873738
 Transform:
   m_ObjectHideFlags: 0
